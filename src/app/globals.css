@@ -4,7 +4,7 @@
 
 @layer base {
   *:focus-visible {
-    outline: 2px solid #C45A2A;
+    outline: 2px solid #C87941;
     outline-offset: 2px;
   }
 
@@ -13,7 +13,9 @@
   }
 
   body {
-    background-color: #FDFAF4;
-    color: #4A4A52;
+    background-color: #0F1010;
+    color: #F5F1EB;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
