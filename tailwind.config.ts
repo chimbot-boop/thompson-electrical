@@ -1,32 +1,37 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss'
 
 const config: Config = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        ember: "#C45A2A",
-        "ember-dark": "#A34820",
-        driftwood: "#6B4E37",
-        sand: "#F5EFE0",
-        tide: "#1A3A4A",
-        "tide-deep": "#0F2533",
-        stone: "#4A4A52",
-        "sea-mist": "#E8F2F5",
-        seafoam: "#5BA8A0",
-        cream: "#FDFAF4",
+        brand: {
+          black:   '#0F1010',
+          surface: '#1A1A1C',
+          border:  '#2A2A2D',
+          copper:  '#C87941',
+          electric: '#0EA5E9',
+          steel:   '#8A9098',
+          paper:   '#F5F1EB',
+          white:   '#FFFFFF',
+        },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ['var(--font-barlow-condensed)', 'sans-serif'],
+        body:    ['var(--font-dm-sans)', 'sans-serif'],
+      },
+      spacing: {
+        section:    '6rem',
+        'section-sm': '4rem',
       },
     },
   },
   plugins: [],
-};
+}
 
-export default config;
+export default config

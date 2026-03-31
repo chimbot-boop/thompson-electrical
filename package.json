@@ -1,7 +1,7 @@
 {
-  "name": "tide-timber",
+  "name": "thompson-electrical",
   "version": "1.0.0",
-  "description": "Tide & Timber — Premium Surf & Paddleboard School",
+  "description": "Thompson Electrical — Bromley's specialist electricians",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,15 +12,22 @@
   "dependencies": {
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "motion": "^11.2.0",
+    "react-hook-form": "^7.52.0",
+    "zod": "^3.23.0",
+    "@hookform/resolvers": "^3.6.0",
+    "lucide-react": "^0.394.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.0",
-    "tailwindcss": "^3.4.0",
-    "autoprefixer": "^10.4.0",
-    "postcss": "^8.4.0"
+    "tailwindcss": "^3.4.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38"
   }
 }
