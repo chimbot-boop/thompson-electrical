@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${barlowCondensed.variable} ${dmSans.variable}`}>
-      <body className="bg-brand-black text-brand-paper antialiased font-body">
+      <body className="font-body bg-brand-black text-brand-paper antialiased">
         {children}
       </body>
     </html>
