@@ -14,20 +14,20 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>
 
-const inputClass =
-  'w-full bg-brand-black border border-brand-border hover:border-brand-steel focus:border-brand-copper outline-none px-4 py-3 font-body text-base text-brand-paper transition-colors duration-[150ms] placeholder-brand-steel/40'
-
-export function ContactSection() {
+export default function ContactSection() {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting, isSubmitSuccessful },
     reset,
-  } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: { service: 'other' } })
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: { service: 'domestic-rewiring' },
+  })
 
   const onSubmit = async (data: FormData) => {
-    // In production this would post to an API route
-    console.log('Form submission:', data)
+    // Form submission handler — in production would POST to API
+    console.log('Form submitted:', data)
     await new Promise((r) => setTimeout(r, 500))
     reset()
   }
@@ -43,7 +43,7 @@ export function ContactSection() {
           {/* Contact details */}
           <div>
             <motion.p
-              className="font-body text-label uppercase tracking-widest text-brand-copper mb-3"
+              className="font-body text-xs uppercase tracking-widest text-brand-copper mb-3"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -52,39 +52,36 @@ export function ContactSection() {
               Get in touch
             </motion.p>
             <motion.h2
-              className="font-display font-bold text-display-lg uppercase text-brand-paper mb-8"
+              className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] uppercase leading-tight text-brand-paper mb-8"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.3, delay: 0.1 }}
-              data-testid="contact-headline"
             >
               Talk to us.
             </motion.h2>
 
-            <motion.a
-              href="tel:02084603312"
-              className="block font-display font-bold text-display-xl text-brand-copper hover:text-[#D68B50] transition-colors duration-[150ms] mb-4 leading-none"
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.3, delay: 0.2 }}
-              data-testid="contact-phone"
             >
-              020 8460 3312
-            </motion.a>
-
-            <motion.a
-              href="mailto:info@thompsonelectrical.co.uk"
-              className="font-body text-lg text-brand-steel hover:text-brand-paper transition-colors duration-[150ms]"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.3, delay: 0.25 }}
-              data-testid="contact-email"
-            >
-              info@thompsonelectrical.co.uk
-            </motion.a>
+              <a
+                href="tel:02084603312"
+                className="block font-display font-bold text-[clamp(2rem,5vw,3.5rem)] text-brand-copper hover:text-brand-copper-hover transition-colors duration-150 mb-4 leading-tight"
+                data-testid="contact-phone"
+              >
+                020 8460 3312
+              </a>
+              <a
+                href="mailto:info@thompsonelectrical.co.uk"
+                className="font-body text-lg text-brand-steel hover:text-brand-paper transition-colors duration-150"
+                data-testid="contact-email"
+              >
+                info@thompsonelectrical.co.uk
+              </a>
+            </motion.div>
 
             <motion.div
               className="mt-12 pt-8 border-t border-brand-border"
@@ -93,105 +90,114 @@ export function ContactSection() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.3, delay: 0.3 }}
             >
-              <p className="font-body text-sm text-brand-steel leading-relaxed">
-                NICEIC Approved Contractor
-              </p>
-              <p className="font-body text-sm text-brand-steel leading-relaxed">
-                Serving Bromley, Beckenham, Penge, West Wickham, Chislehurst
+              <p className="font-body text-xs uppercase tracking-widest text-brand-steel mb-2">NICEIC Approved Contractor</p>
+              <p className="font-body text-sm text-brand-steel/70 leading-relaxed">
+                Serving Bromley, Beckenham, Penge,<br />West Wickham, Chislehurst
               </p>
             </motion.div>
           </div>
 
           {/* Contact form */}
-          <motion.form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-5"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
-            data-testid="contact-form"
+            transition={{ duration: 0.3, delay: 0.15 }}
           >
-            {isSubmitSuccessful && (
-              <div className="bg-brand-copper/10 border border-brand-copper text-brand-copper font-body text-sm px-4 py-3">
-                Message sent. We&apos;ll be in touch shortly.
+            {isSubmitSuccessful ? (
+              <div className="flex flex-col items-start justify-center h-full gap-4 py-12">
+                <div className="w-12 h-12 border border-brand-copper flex items-center justify-center">
+                  <span className="text-brand-copper text-xl">✓</span>
+                </div>
+                <h3 className="font-display font-bold text-2xl uppercase text-brand-paper">
+                  Message sent.
+                </h3>
+                <p className="font-body text-sm text-brand-steel">
+                  We&apos;ll be in touch shortly.
+                </p>
               </div>
-            )}
-
-            {/* Name */}
-            <div>
-              <label className="block font-body text-label uppercase tracking-widest text-brand-steel mb-2">
-                Name
-              </label>
-              <input
-                {...register('name')}
-                placeholder="Your name"
-                className={inputClass}
-                data-testid="form-name"
-              />
-              {errors.name && (
-                <p className="mt-1 font-body text-sm text-red-400">{errors.name.message}</p>
-              )}
-            </div>
-
-            {/* Phone */}
-            <div>
-              <label className="block font-body text-label uppercase tracking-widest text-brand-steel mb-2">
-                Phone
-              </label>
-              <input
-                {...register('phone')}
-                type="tel"
-                placeholder="Your phone number"
-                className={inputClass}
-                data-testid="form-phone"
-              />
-              {errors.phone && (
-                <p className="mt-1 font-body text-sm text-red-400">{errors.phone.message}</p>
-              )}
-            </div>
-
-            {/* Service dropdown */}
-            <div>
-              <label className="block font-body text-label uppercase tracking-widest text-brand-steel mb-2">
-                Service
-              </label>
-              <select
-                {...register('service')}
-                className={inputClass}
-                data-testid="form-service"
+            ) : (
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-5"
+                data-testid="contact-form"
               >
-                <option value="domestic-rewiring">Domestic Rewiring</option>
-                <option value="consumer-unit">Consumer Unit Replacement</option>
-                <option value="ev-charger">EV Charger Installation</option>
-                <option value="emergency">Emergency Callout</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
+                {/* Name */}
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-brand-steel mb-2">
+                    Name
+                  </label>
+                  <input
+                    {...register('name')}
+                    className="w-full bg-brand-black border border-brand-border hover:border-brand-steel focus:border-brand-copper outline-none px-4 py-3 font-body text-base text-brand-paper transition-colors duration-150"
+                    placeholder="Your name"
+                    data-testid="form-name"
+                  />
+                  {errors.name && (
+                    <p className="mt-1 font-body text-xs text-red-400">{errors.name.message}</p>
+                  )}
+                </div>
 
-            {/* Message */}
-            <div>
-              <label className="block font-body text-label uppercase tracking-widest text-brand-steel mb-2">
-                Message (optional)
-              </label>
-              <textarea
-                {...register('message')}
-                rows={4}
-                placeholder="Describe your project or issue..."
-                className={`${inputClass} resize-none`}
-                data-testid="form-message"
-              />
-            </div>
+                {/* Phone */}
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-brand-steel mb-2">
+                    Phone
+                  </label>
+                  <input
+                    {...register('phone')}
+                    type="tel"
+                    className="w-full bg-brand-black border border-brand-border hover:border-brand-steel focus:border-brand-copper outline-none px-4 py-3 font-body text-base text-brand-paper transition-colors duration-150"
+                    placeholder="Your phone number"
+                    data-testid="form-phone"
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 font-body text-xs text-red-400">{errors.phone.message}</p>
+                  )}
+                </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="bg-brand-copper hover:bg-[#D68B50] disabled:opacity-50 text-brand-black font-display font-bold text-display-md uppercase tracking-wide px-8 py-4 transition-colors duration-[150ms] mt-2"
-              data-testid="form-submit"
-            >
-              {isSubmitting ? 'Sending...' : 'Send message'}
-            </button>
-          </motion.form>
+                {/* Service */}
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-brand-steel mb-2">
+                    Service
+                  </label>
+                  <select
+                    {...register('service')}
+                    className="w-full bg-brand-black border border-brand-border hover:border-brand-steel focus:border-brand-copper outline-none px-4 py-3 font-body text-base text-brand-paper transition-colors duration-150 appearance-none cursor-pointer"
+                    data-testid="form-service"
+                  >
+                    <option value="domestic-rewiring">Domestic Rewiring</option>
+                    <option value="consumer-unit">Consumer Unit Replacement</option>
+                    <option value="ev-charger">EV Charger Installation</option>
+                    <option value="emergency">Emergency Callout</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block font-body text-xs uppercase tracking-widest text-brand-steel mb-2">
+                    Message (optional)
+                  </label>
+                  <textarea
+                    {...register('message')}
+                    rows={4}
+                    className="w-full bg-brand-black border border-brand-border hover:border-brand-steel focus:border-brand-copper outline-none px-4 py-3 font-body text-base text-brand-paper transition-colors duration-150 resize-none"
+                    placeholder="Describe your project or query"
+                    data-testid="form-message"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-brand-copper hover:bg-brand-copper-hover disabled:opacity-60 text-brand-black font-display font-bold text-xl uppercase tracking-wide px-8 py-4 transition-colors duration-150 mt-1"
+                  data-testid="form-submit"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send message'}
+                </button>
+              </form>
+            )}
+          </motion.div>
         </div>
       </div>
     </section>

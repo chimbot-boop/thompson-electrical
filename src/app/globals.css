@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
+  *:focus-visible {
+    outline: 2px solid #C87941;
+    outline-offset: 2px;
   }
 
   html {
@@ -14,40 +15,7 @@
   body {
     background-color: #0F1010;
     color: #F5F1EB;
-  }
-
-  ::selection {
-    background-color: #C87941;
-    color: #0F1010;
-  }
-}
-
-@layer utilities {
-  .py-section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-  }
-  .py-section-sm {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-  }
-  .text-label {
-    font-size: 0.75rem;
-    line-height: 1;
-    letter-spacing: 0.12em;
-  }
-  .text-display-xl {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    line-height: 0.95;
-    letter-spacing: -0.01em;
-  }
-  .text-display-lg {
-    font-size: clamp(1.75rem, 4vw, 3.25rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-  }
-  .text-display-md {
-    font-size: clamp(1.25rem, 2.5vw, 2rem);
-    line-height: 1.1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
